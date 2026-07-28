@@ -25,6 +25,8 @@ api/
 
 Full metrics, plots, and the business-impact translation (estimated $ saved vs. cost of false positives/negatives) are in the notebook.
 
+The `api/` service's production model (XGBoost, trained via `train_model.py`) achieved **ROC-AUC 0.978 / PR-AUC 0.88** on held-out data. At the default serving threshold (calibrated for ~90% recall), precision is ~0.17 — i.e. roughly 5 of every 6 flagged transactions are false alarms at that operating point. That's the real precision/recall tradeoff of this dataset, not a bug — see `api/README.md` for how to adjust the threshold for a different tradeoff.
+
 ## Quickstart
 
 **Explore the analysis:**
